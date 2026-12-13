@@ -9,7 +9,8 @@ export const projects = [
     status: 'In progress',
     description:
       'Find, host and join local events in Kerala. Core, auth (RS256 JWTs published as JWKS, refresh rotation, bans) and payment services behind an nginx gateway. Seat-safe ticketing with Postgres row locks and an auto-promoting waitlist, QR check-in, admin approval queue, Celery emails and reminders, reviews and a community feed. 240+ tests across pytest, Vitest and Playwright. Stripe payments are next.',
-    image: null,
+    image: '/evenza-preview.webp',
+    imageAlt: 'Evenza screens: browse Kerala events, event detail with ticket booking, and the admin approval queue with automatic checks',
     icon: Ticket,
     stack: ['Flask', 'PostgreSQL', 'Redis', 'Celery', 'nginx', 'Docker', 'React'],
     github: 'https://github.com/ashwinramesh972/Evenza',
