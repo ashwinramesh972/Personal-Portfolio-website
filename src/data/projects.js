@@ -40,9 +40,7 @@ export const projects = [
     image: '/devshorts-dashboard.webp',
     imageAlt: 'DevShorts dashboard showing the render queue and a video preview',
     stack: ['Python', 'Remotion', 'React', 'Flask', 'FFmpeg', 'edge-tts', 'NumPy'],
-    // TODO: repo is private right now (GitHub returns 404). Make it public, then restore:
-    // github: 'https://github.com/ashwinramesh972/devshorts',
-    github: null,
+    github: 'https://github.com/ashwinramesh972/devshorts',
     live: null,
   },
   {
