@@ -1,4 +1,4 @@
-import { ArrowUpRight, BellRing, BookOpen } from 'lucide-react'
+import { ArrowUpRight, BellRing, BookOpen, FolderGit2 } from 'lucide-react'
 import { SiGithub } from 'react-icons/si'
 import { projects } from '../data/projects'
 import { Link } from '../hooks/useRoute'
@@ -81,7 +81,7 @@ function ProjectCard({ project, index }) {
 export default function Projects() {
   return (
     <Section id="projects">
-      <SectionHeading label="Personal projects" title="Things I build to learn" />
+      <SectionHeading label="Personal projects" icon={FolderGit2} title="Things I build to learn" />
       <div className="grid gap-5 md:grid-cols-2">
         {projects.map((p, i) => (
           <ProjectCard key={p.name} project={p} index={i} />

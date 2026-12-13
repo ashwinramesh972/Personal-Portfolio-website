@@ -1,10 +1,11 @@
+import { Cpu } from 'lucide-react'
 import { skillGroups } from '../data/skills'
 import { Section, SectionHeading, Chip, Reveal } from './ui'
 
 export default function TechStack() {
   return (
     <Section id="stack" className="pt-0 sm:pt-4">
-      <SectionHeading label="Tech stack" title="What I work with" />
+      <SectionHeading label="Tech stack" icon={Cpu} title="What I work with" />
       <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
         {skillGroups.map((group, i) => (
           <Reveal key={group.title} delay={i * 0.05}>
