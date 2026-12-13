@@ -73,7 +73,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm">
             {navLinks.map((l) => (
               <li key={l.id}>
-                <a href={`#${l.id}`} className="text-zinc-400 hover:text-white">
+                <a href={`/#${l.id}`} className="text-zinc-400 hover:text-white">
                   {l.label}
                 </a>
               </li>

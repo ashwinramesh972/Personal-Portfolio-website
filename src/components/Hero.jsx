@@ -6,6 +6,25 @@ import { FaLinkedin } from 'react-icons/fa'
 import { profile } from '../data/profile'
 import { IconLink } from './ui'
 
+// Drawn as SVG: flag emojis don't render on Windows (they show as "IN").
+function IndiaFlag({ className = '' }) {
+  const spokes = Array.from({ length: 24 }, (_, i) => (i * 360) / 24)
+  return (
+    <svg viewBox="0 0 30 20" className={className} role="img" aria-label="India">
+      <rect width="30" height="20" rx="2" fill="#fff" />
+      <path d="M2 0h26a2 2 0 0 1 2 2v4.67H0V2a2 2 0 0 1 2-2z" fill="#FF9933" />
+      <path d="M0 13.33h30V18a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z" fill="#138808" />
+      <g transform="translate(15 10)" stroke="#000080" fill="none">
+        <circle r="2.9" strokeWidth="0.5" />
+        {spokes.map((a) => (
+          <line key={a} x2="2.9" strokeWidth="0.18" transform={`rotate(${a})`} />
+        ))}
+        <circle r="0.55" fill="#000080" stroke="none" />
+      </g>
+    </svg>
+  )
+}
+
 const rise = (delay) => ({
   initial: { opacity: 0, y: 30 },
   animate: { opacity: 1, y: 0 },
@@ -44,7 +63,10 @@ export default function Hero() {
           <Avatar />
           <div className="text-left">
             <p className="text-lg font-bold text-white">{profile.name}</p>
-            <p className="font-mono text-xs text-zinc-400">// Based in {profile.location}</p>
+            <p className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs text-zinc-300">
+              <IndiaFlag className="h-3 w-[18px] shrink-0" />
+              Based in {profile.location}
+            </p>
           </div>
         </motion.div>
 

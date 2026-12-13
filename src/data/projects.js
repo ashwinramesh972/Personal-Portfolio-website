@@ -1,10 +1,13 @@
-import { BellRing, Dumbbell, Mic, Ticket } from 'lucide-react'
+import { Dumbbell, Mic, Ticket } from 'lucide-react'
 
 // Personal projects. Set `github` / `live` to null to hide a link.
+// Keep this to the best 4 (clean 2x2 grid). The notification-service card was removed
+// on 13 Dec 2026 until its code is on GitHub (copy in git history, commit before this one).
 // `icon` is shown when there is no `image`. `status` (optional) shows a small badge, e.g. 'In progress'.
 export const projects = [
   {
     name: 'Evenza',
+    caseStudy: 'evenza',
     tagline: 'Event platform built as three Flask services',
     status: 'In progress',
     description:
@@ -18,6 +21,7 @@ export const projects = [
   },
   {
     name: 'FitOS',
+    caseStudy: 'fitos',
     tagline: 'Fitness tracking PWA, live',
     description:
       "Mobile-first tracker built around my own 16-week plan: today's workout, food with nutrition, water, cardio, sleep and a journal, with a daily calorie equation (TDEE − food + cardio) and a stats hub. Flask API with 9 modules and JWT access/refresh tokens, React PWA with silent token refresh, PostgreSQL.",
@@ -50,18 +54,6 @@ export const projects = [
     icon: Mic,
     stack: ['Python', 'Vosk', 'rapidfuzz', 'pyttsx3', 'tkinter'],
     // TODO: set to 'https://github.com/ashwinramesh972/voice-assistant' once the repo is public
-    github: null,
-    live: null,
-  },
-  {
-    name: 'Reminder & Notification Service',
-    tagline: 'Built from scratch to learn the pattern',
-    description:
-      'A recurring reminder queue and a cron worker that sends FCM push, email and in-app notifications, with failed-send tracking. Rebuilt on my own to fully understand the system I extended at work.',
-    image: null,
-    icon: BellRing,
-    stack: ['Python', 'Flask', 'APScheduler', 'FCM', 'MySQL'],
-    // TODO: add the GitHub link once the repo is public
     github: null,
     live: null,
   },

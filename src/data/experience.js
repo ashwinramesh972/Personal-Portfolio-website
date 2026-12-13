@@ -1,8 +1,11 @@
+import { Medal, FileBadge } from 'lucide-react'
+
 // Work and education timeline. Wording matches the verified resume (Dec 2026).
 export const work = [
   {
     org: 'EchoApps360',
     initials: 'EA',
+    logo: '/logo-echoapps360.webp',
     role: 'Software Developer · Remote',
     period: 'Jul 2025 – Present',
     points: [
@@ -16,6 +19,7 @@ export const work = [
   {
     org: 'Quest Innovative Solutions',
     initials: 'QI',
+    logo: '/logo-quest.webp',
     role: 'Python Full Stack Developer Trainee · Kannur',
     period: 'Oct 2024 – Jul 2025',
     points: [
@@ -30,6 +34,7 @@ export const education = [
   {
     org: 'Career break — CDS preparation',
     initials: 'CB',
+    icon: Medal,
     role: 'Full-time preparation for the Combined Defence Services exam',
     period: '2021 – 2024',
     points: [
@@ -40,6 +45,7 @@ export const education = [
   {
     org: 'Kannur University',
     initials: 'KU',
+    logo: '/logo-kannur-university.webp',
     role: 'B.Sc. Physics · 72.28%',
     period: '2018 – 2021',
     points: [],
@@ -47,6 +53,7 @@ export const education = [
   {
     org: 'Certifications',
     initials: 'CE',
+    icon: FileBadge,
     role: 'Udemy (Dr. Angela Yu)',
     period: '2024',
     points: ['100 Days of Code – Python Bootcamp', 'Complete Web Development Bootcamp'],

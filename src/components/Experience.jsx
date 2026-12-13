@@ -11,9 +11,18 @@ const tabs = [
 function TimelineItem({ item }) {
   return (
     <li className="relative pl-14">
-      <div className="absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-zinc-900 font-mono text-xs font-semibold text-accent">
-        {item.initials}
-      </div>
+      {item.logo ? (
+        <img
+          src={item.logo}
+          alt={`${item.org} logo`}
+          loading="lazy"
+          className="absolute left-0 top-0 h-10 w-10 rounded-full border border-white/15 bg-white object-contain p-0.5"
+        />
+      ) : (
+        <div className="absolute left-0 top-0 grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-zinc-900 font-mono text-xs font-semibold text-accent">
+          {item.icon ? <item.icon className="h-[18px] w-[18px]" aria-hidden /> : item.initials}
+        </div>
+      )}
       <p className="font-mono text-xs text-zinc-500">{item.period}</p>
       <h3 className="mt-1 text-lg font-semibold text-white">{item.org}</h3>
       <p className="text-sm text-zinc-400">{item.role}</p>

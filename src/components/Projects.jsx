@@ -1,6 +1,7 @@
-import { ArrowUpRight, BellRing } from 'lucide-react'
+import { ArrowUpRight, BellRing, BookOpen } from 'lucide-react'
 import { SiGithub } from 'react-icons/si'
 import { projects } from '../data/projects'
+import { Link } from '../hooks/useRoute'
 import { Section, SectionHeading, Chip, Card, Reveal } from './ui'
 
 function ProjectCard({ project, index }) {
@@ -47,6 +48,14 @@ function ProjectCard({ project, index }) {
             )}
           </div>
           <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{project.description}</p>
+          {project.caseStudy && (
+            <Link
+              to={`/projects/${project.caseStudy}`}
+              className="mt-4 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+            >
+              <BookOpen className="h-4 w-4" /> Read the case study
+            </Link>
+          )}
           <div className="mt-5 flex flex-wrap items-center gap-1.5">
             {project.stack.map((s) => (
               <Chip key={s}>{s}</Chip>
