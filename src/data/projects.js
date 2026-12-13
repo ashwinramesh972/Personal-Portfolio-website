@@ -20,7 +20,8 @@ export const projects = [
     tagline: 'Fitness tracking PWA, live',
     description:
       "Mobile-first tracker built around my own 16-week plan: today's workout, food with nutrition, water, cardio, sleep and a journal, with a daily calorie equation (TDEE − food + cardio) and a stats hub. Flask API with 9 modules and JWT access/refresh tokens, React PWA with silent token refresh, PostgreSQL.",
-    image: null,
+    image: '/fitos-preview.webp',
+    imageAlt: 'FitOS screens: stats report card, dashboard with calorie balance, and the nutrition tracker',
     icon: Dumbbell,
     stack: ['Flask', 'PostgreSQL', 'JWT', 'React', 'Tailwind', 'PWA'],
     github: 'https://github.com/ashwinramesh972/fitnessapp',
