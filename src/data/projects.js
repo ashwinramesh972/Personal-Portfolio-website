@@ -1,17 +1,31 @@
-import { BellRing, Mic } from 'lucide-react'
+import { BellRing, Mic, Ticket } from 'lucide-react'
 
 // Personal projects. Set `github` / `live` to null to hide a link.
-// `icon` is shown when there is no `image`.
+// `icon` is shown when there is no `image`. `status` (optional) shows a small badge, e.g. 'In progress'.
 export const projects = [
   {
-    name: 'DevShorts',
-    tagline: 'Automated coding-video pipeline',
+    name: 'Evenza',
+    tagline: 'Event platform built as three Flask services',
+    status: 'In progress',
     description:
-      'Turns a JSON script into a narrated vertical coding video: TTS voice, syntax-highlighted code cards timed to the narration, captions, assembled with MoviePy / FFmpeg. A job queue and a Flask + React dashboard handle queueing, rendering and review.',
+      'Find, host and join local events in Kerala. Core, auth (RS256 JWTs published as JWKS, refresh rotation, bans) and payment services behind an nginx gateway. Seat-safe ticketing with Postgres row locks and an auto-promoting waitlist, QR check-in, admin approval queue, Celery emails and reminders, reviews and a community feed. 240+ tests across pytest, Vitest and Playwright. Stripe payments are next.',
+    image: null,
+    icon: Ticket,
+    stack: ['Flask', 'PostgreSQL', 'Redis', 'Celery', 'nginx', 'Docker', 'React'],
+    github: 'https://github.com/ashwinramesh972/Evenza',
+    live: null,
+  },
+  {
+    name: 'DevShorts',
+    tagline: 'Automated, animated coding-video pipeline',
+    description:
+      'Turns a JSON script into an animated, narrated vertical coding video. TTS with a pause planner (optional local voice clone), a Remotion renderer with self-typing code, camera moves, diff and terminal animations and quiz formats, sound effects generated in code and synced from one shared timeline, plus a job queue and a Flask + React dashboard.',
     image: '/devshorts-dashboard.webp',
     imageAlt: 'DevShorts dashboard showing the render queue and a video preview',
-    stack: ['Python', 'Flask', 'MoviePy', 'FFmpeg', 'edge-tts', 'React'],
-    github: 'https://github.com/ashwinramesh972/devshorts',
+    stack: ['Python', 'Remotion', 'React', 'Flask', 'FFmpeg', 'edge-tts', 'NumPy'],
+    // TODO: repo is private right now (GitHub returns 404). Make it public, then restore:
+    // github: 'https://github.com/ashwinramesh972/devshorts',
+    github: null,
     live: null,
   },
   {

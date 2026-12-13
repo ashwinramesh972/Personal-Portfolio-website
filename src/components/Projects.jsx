@@ -25,7 +25,14 @@ function ProjectCard({ project, index }) {
         <div className="flex flex-1 flex-col p-6">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="text-xl font-bold text-white">{project.name}</h3>
+              <h3 className="flex flex-wrap items-center gap-2 text-xl font-bold text-white">
+                {project.name}
+                {project.status && (
+                  <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+                    {project.status}
+                  </span>
+                )}
+              </h3>
               <p className="text-sm text-accent/80">{project.tagline}</p>
             </div>
             {(project.live || project.github) && (
