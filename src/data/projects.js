@@ -1,4 +1,4 @@
-import { BellRing, Mic, Ticket } from 'lucide-react'
+import { BellRing, Dumbbell, Mic, Ticket } from 'lucide-react'
 
 // Personal projects. Set `github` / `live` to null to hide a link.
 // `icon` is shown when there is no `image`. `status` (optional) shows a small badge, e.g. 'In progress'.
@@ -14,6 +14,17 @@ export const projects = [
     stack: ['Flask', 'PostgreSQL', 'Redis', 'Celery', 'nginx', 'Docker', 'React'],
     github: 'https://github.com/ashwinramesh972/Evenza',
     live: null,
+  },
+  {
+    name: 'FitOS',
+    tagline: 'Fitness tracking PWA, live',
+    description:
+      "Mobile-first tracker built around my own 16-week plan: today's workout, food with nutrition, water, cardio, sleep and a journal, with a daily calorie equation (TDEE − food + cardio) and a stats hub. Flask API with 9 modules and JWT access/refresh tokens, React PWA with silent token refresh, PostgreSQL.",
+    image: null,
+    icon: Dumbbell,
+    stack: ['Flask', 'PostgreSQL', 'JWT', 'React', 'Tailwind', 'PWA'],
+    github: 'https://github.com/ashwinramesh972/fitnessapp',
+    live: 'https://fitnessapp-five-eta.vercel.app/',
   },
   {
     name: 'DevShorts',
