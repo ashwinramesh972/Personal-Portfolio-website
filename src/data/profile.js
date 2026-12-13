@@ -2,7 +2,7 @@
 export const profile = {
   name: 'Ashwin P',
   shortName: 'Ashwin',
-  role: 'Backend Developer',
+  role: 'Software Developer',
   stack: 'Python · Flask · React',
   location: 'Kerala, India',
   // Drop your photo at public/photo.jpg. Until then the hero shows your initials.

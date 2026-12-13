@@ -17,7 +17,7 @@ function ProjectCard({ project, index }) {
             />
           ) : (
             <div className="grid h-full place-items-center bg-[radial-gradient(circle_at_50%_40%,rgb(20_184_166/0.18),transparent_60%)]">
-              <BellRing className="h-14 w-14 text-accent/70" aria-hidden />
+              {(() => { const Icon = project.icon || BellRing; return <Icon className="h-14 w-14 text-accent/70" aria-hidden /> })()}
             </div>
           )}
         </div>
