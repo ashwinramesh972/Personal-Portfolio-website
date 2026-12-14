@@ -1,3 +1,4 @@
+import { Sparkles } from 'lucide-react'
 import { caseStudies } from '../data/caseStudies'
 import { Section, SectionHeading, Chip, Card, Reveal } from './ui'
 
@@ -41,7 +42,7 @@ function CaseStudy({ study, index }) {
 export default function CaseStudies() {
   return (
     <Section id="work">
-      <SectionHeading label="Featured work" title="Production systems I built" />
+      <SectionHeading label="Featured work" icon={Sparkles} title="Production systems I built" />
       <Reveal>
         <p className="-mt-6 mb-8 max-w-3xl text-sm text-zinc-500">
           Client projects at EchoApps360. The code is private, so here’s what I owned and the numbers behind it.

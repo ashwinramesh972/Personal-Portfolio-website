@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Mail, Copy, Check, ArrowUpRight } from 'lucide-react'
+import { Mail, Copy, Check, ArrowUpRight, Send } from 'lucide-react'
 import { SiGithub } from 'react-icons/si'
 import { FaLinkedin } from 'react-icons/fa'
 import { profile, navLinks } from '../data/profile'
-import { Section, Card, Reveal } from './ui'
+import { Section, Card, Reveal, SectionLabel } from './ui'
 
 function useCopy() {
   const [copied, setCopied] = useState(false)
@@ -28,7 +28,7 @@ export function Contact() {
         <Card className="relative overflow-hidden p-8 text-center sm:p-14">
           <div className="hero-glow pointer-events-none absolute inset-0 opacity-70" />
           <div className="relative">
-            <p className="font-mono text-xs tracking-wider text-accent/80">// Contact</p>
+            <SectionLabel icon={Send}>Contact</SectionLabel>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">Let’s build something.</h2>
             <p className="mx-auto mt-4 max-w-lg text-zinc-400">
               Open to backend and full-stack roles. The fastest way to reach me is email.

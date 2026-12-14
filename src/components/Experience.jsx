@@ -1,3 +1,4 @@
+import { Briefcase } from 'lucide-react'
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { work, education } from '../data/experience'
@@ -53,7 +54,7 @@ export default function Experience() {
 
   return (
     <Section id="experience">
-      <SectionHeading label="Experience" title="Where I’ve worked" />
+      <SectionHeading label="Experience" icon={Briefcase} title="Where I’ve worked" />
       <Reveal>
         <div className="mb-4 grid grid-cols-2 rounded-xl border border-white/10 bg-white/[0.03] p-1">
           {tabs.map((t) => (

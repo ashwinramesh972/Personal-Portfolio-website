@@ -23,12 +23,22 @@ export function Section({ id, children, className = '' }) {
   )
 }
 
-export function SectionHeading({ label, title, action }) {
+// Small pill above a section title: accent icon + label.
+export function SectionLabel({ icon: Icon, children }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/[0.08] px-3 py-1 text-xs font-medium tracking-wide text-accent">
+      {Icon && <Icon className="h-3.5 w-3.5" aria-hidden />}
+      {children}
+    </span>
+  )
+}
+
+export function SectionHeading({ label, icon, title, action }) {
   return (
     <Reveal className="mb-10 flex items-end justify-between gap-4">
       <div>
-        <p className="font-mono text-xs tracking-wider text-accent/80">// {label}</p>
-        <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h2>
+        <SectionLabel icon={icon}>{label}</SectionLabel>
+        <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h2>
       </div>
       {action}
     </Reveal>

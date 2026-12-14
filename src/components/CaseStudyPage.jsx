@@ -1,10 +1,13 @@
 import { useEffect } from 'react'
-import { ArrowLeft, ArrowUpRight, ArrowDown, CheckCircle2, XCircle } from 'lucide-react'
+import {
+  ArrowLeft, ArrowUpRight, ArrowDown, CheckCircle2, XCircle,
+  Compass, Network, Workflow, GitBranch, Bug, Layers, BookOpen, SearchX,
+} from 'lucide-react'
 import { SiGithub } from 'react-icons/si'
 import { projectDetails } from '../data/projectDetails'
 import { profile } from '../data/profile'
 import { Link } from '../hooks/useRoute'
-import { Chip, Card, Reveal } from './ui'
+import { Chip, Card, Reveal, SectionLabel } from './ui'
 import { Footer } from './Contact'
 
 function BackBar() {
@@ -30,11 +33,11 @@ function BackBar() {
   )
 }
 
-function Block({ label, title, children }) {
+function Block({ label, icon, title, children }) {
   return (
     <Reveal className="mt-16">
-      <p className="font-mono text-xs tracking-wider text-accent/80">// {label}</p>
-      {title && <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h2>}
+      <SectionLabel icon={icon}>{label}</SectionLabel>
+      {title && <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h2>}
       <div className="mt-5">{children}</div>
     </Reveal>
   )
@@ -71,7 +74,7 @@ function Architecture({ layers, caption }) {
 function NotFound() {
   return (
     <main className="mx-auto flex min-h-svh max-w-3xl flex-col items-center justify-center px-5 text-center">
-      <p className="font-mono text-xs text-accent/80">// 404</p>
+      <SectionLabel icon={SearchX}>404</SectionLabel>
       <h1 className="mt-2 text-3xl font-bold text-white">Project not found</h1>
       <Link to="/#projects" className="mt-6 text-accent hover:underline">
         Back to all projects
@@ -98,8 +101,8 @@ export default function CaseStudyPage({ slug }) {
       <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-28 sm:pt-32">
         {/* Title */}
         <Reveal>
-          <p className="font-mono text-xs tracking-wider text-accent/80">// Case study</p>
-          <h1 className="mt-2 flex flex-wrap items-center gap-3 text-4xl font-black tracking-tight text-white sm:text-6xl">
+          <SectionLabel icon={BookOpen}>Case study</SectionLabel>
+          <h1 className="mt-3 flex flex-wrap items-center gap-3 text-4xl font-black tracking-tight text-white sm:text-6xl">
             {p.name}
             {p.status && (
               <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-sm font-semibold tracking-normal text-amber-300">
@@ -154,7 +157,7 @@ export default function CaseStudyPage({ slug }) {
         </Reveal>
 
         {p.why && (
-          <Block label="Approach" title={p.why.title}>
+          <Block label="Approach" icon={Compass} title={p.why.title}>
             <ul className="space-y-3 text-zinc-300">
               {p.why.points.map((pt) => (
                 <li key={pt} className="flex gap-3 leading-relaxed">
@@ -170,11 +173,11 @@ export default function CaseStudyPage({ slug }) {
           </Block>
         )}
 
-        <Block label="Architecture" title="How it fits together">
+        <Block label="Architecture" icon={Network} title="How it fits together">
           <Architecture {...p.architecture} />
         </Block>
 
-        <Block label="Flow" title={p.flow.title}>
+        <Block label="Flow" icon={Workflow} title={p.flow.title}>
           <ol className="space-y-3">
             {p.flow.steps.map((step, i) => (
               <li key={step} className="flex gap-4">
@@ -187,7 +190,7 @@ export default function CaseStudyPage({ slug }) {
           </ol>
         </Block>
 
-        <Block label="Decisions" title="Key technical decisions">
+        <Block label="Decisions" icon={GitBranch} title="Key technical decisions">
           <div className="grid gap-4">
             {p.decisions.map((d) => (
               <Card key={d.decision} className="p-5 sm:p-6">
@@ -203,7 +206,7 @@ export default function CaseStudyPage({ slug }) {
           </div>
         </Block>
 
-        <Block label="Problems" title="Hard problems and fixes">
+        <Block label="Problems" icon={Bug} title="Hard problems and fixes">
           <div className="grid gap-4 sm:grid-cols-2">
             {p.problems.map((pr) => (
               <Card key={pr.title} className="p-5 sm:p-6">
@@ -214,7 +217,7 @@ export default function CaseStudyPage({ slug }) {
           </div>
         </Block>
 
-        <Block label="Stack" title="Built with">
+        <Block label="Stack" icon={Layers} title="Built with">
           <div className="flex flex-wrap gap-2">
             {p.stack.map((s) => (
               <Chip key={s}>{s}</Chip>
