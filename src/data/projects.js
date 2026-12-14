@@ -49,12 +49,11 @@ export const projects = [
     name: 'Voice Assistant',
     tagline: 'Offline voice launcher for my dev setup',
     description:
-      'Say "open aura" and it starts the right project. Speech-to-text with Vosk, fuzzy matching with confidence thresholds (suggests instead of guessing on near-ties), actions for scripts, apps and URLs, spoken replies. Fully offline and free.',
+      'Say "open" and a project name and it runs that project\'s launcher, opens an app or a website, and confirms out loud. Speech-to-text with Vosk limited to the command words, fuzzy matching with rapidfuzz (scorer picked by testing four on real inputs) that suggests instead of guessing on low scores or near-ties. Fully offline and free.',
     image: null,
     icon: Mic,
-    stack: ['Python', 'Vosk', 'rapidfuzz', 'pyttsx3', 'tkinter'],
-    // TODO: set to 'https://github.com/ashwinramesh972/voice-assistant' once the repo is public
-    github: null,
+    stack: ['Python', 'Vosk', 'rapidfuzz', 'pyttsx3', 'sounddevice'],
+    github: 'https://github.com/ashwinramesh972/voice-assistant',
     live: null,
   },
 ]

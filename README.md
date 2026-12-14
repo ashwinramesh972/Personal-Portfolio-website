@@ -23,7 +23,8 @@ All text lives in `src/data/` — you shouldn't need to touch components to upda
 | `profile.js` | Name, role, tagline, intro, email, GitHub, LinkedIn, resume path, nav links |
 | `experience.js` | Work and Education timeline |
 | `caseStudies.js` | Aura, Uniwatcher, Clarity360 cards (headline metric + highlights) |
-| `projects.js` | Personal projects (DevShorts, notification service). Set `github: null` to hide a link |
+| `projects.js` | Personal project cards (Evenza, FitOS, DevShorts, Voice Assistant). Set `github: null` to hide a link |
+| `projectDetails.js` | Case-study pages at `/projects/<slug>` (Evenza, FitOS) |
 | `skills.js` | Tech stack groups and icons |
 
 Rule: only put claims here that are in the verified resume notes (`ashwin_work/resume`).
