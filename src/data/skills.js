@@ -1,7 +1,7 @@
 import {
   SiPython, SiFlask, SiMysql, SiRedis, SiStripe, SiFirebase, SiReact, SiMui,
   SiJavascript, SiDocker, SiNginx, SiLinux, SiGit, SiPostman, SiDjango, SiJsonwebtokens,
-  SiSqlalchemy, SiPandas, SiGithubactions,
+  SiSqlalchemy, SiPandas, SiGithubactions, SiPostgresql, SiCelery, SiPytest,
 } from 'react-icons/si'
 import { FaAws, FaMicrosoft } from 'react-icons/fa'
 import { TbApi, TbShieldLock, TbClockPlay, TbTestPipe, TbDatabaseExport } from 'react-icons/tb'
@@ -17,6 +17,7 @@ export const skillGroups = [
       { name: 'REST APIs', icon: TbApi },
       { name: 'JWT', icon: SiJsonwebtokens },
       { name: 'RBAC', icon: TbShieldLock },
+      { name: 'Celery', icon: SiCelery },
       { name: 'APScheduler', icon: TbClockPlay },
       { name: 'Django / DRF', icon: SiDjango },
     ],
@@ -25,6 +26,7 @@ export const skillGroups = [
     title: 'Data',
     items: [
       { name: 'MySQL', icon: SiMysql },
+      { name: 'PostgreSQL', icon: SiPostgresql },
       { name: 'Redis', icon: SiRedis },
       { name: 'pandas', icon: SiPandas },
       { name: 'Data migration', icon: TbDatabaseExport },
@@ -57,6 +59,7 @@ export const skillGroups = [
       { name: 'Git', icon: SiGit },
       { name: 'GitHub Actions', icon: SiGithubactions },
       { name: 'Postman', icon: SiPostman },
+      { name: 'pytest', icon: SiPytest },
       { name: 'E2E tests', icon: TbTestPipe },
     ],
   },

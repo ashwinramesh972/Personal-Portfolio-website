@@ -1,8 +1,15 @@
-import { useState } from 'react'
-import { Mail, Copy, Check, ArrowUpRight, Send } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
+import { Mail, Copy, Check, ArrowUp, ArrowUpRight, Send } from 'lucide-react'
 import { SiGithub } from 'react-icons/si'
 import { FaLinkedin } from 'react-icons/fa'
+import { caseStudies, moreClientWork } from '../data/caseStudies'
+import { trip } from '../data/engine'
+import { work } from '../data/experience'
 import { profile, navLinks } from '../data/profile'
+import { projects } from '../data/projects'
+import { useReached } from '../hooks/useReached'
+import { Link } from '../hooks/useRoute'
 import { Section, Card, Reveal, SectionLabel } from './ui'
 
 function useCopy() {
@@ -19,19 +26,60 @@ function useCopy() {
   return [copied, copy]
 }
 
-export function Contact() {
-  const [copied, copy] = useCopy()
+const clientCount = [...caseStudies, moreClientWork].length
+
+function timeOnPage() {
+  const seconds = Math.max(1, Math.round(performance.now() / 1000))
+  const minutes = Math.floor(seconds / 60)
+  if (!minutes) return `${seconds} seconds`
+  return `${minutes} min ${seconds % 60} s`
+}
+
+// The end of the trip: the request that left the hero arrives here.
+function TripReport({ reached }) {
+  const [time, setTime] = useState(null)
+  useEffect(() => {
+    if (reached) setTime(timeOnPage())
+  }, [reached])
 
   return (
-    <Section id="contact">
+    <div className="mt-10 min-h-32 border-t border-white/10 pt-6 sm:min-h-24">
+      {time && (
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <p className="font-semibold text-accent">{trip.title}</p>
+          <p className="mt-1 text-sm text-zinc-400">
+            {trip.text({ time, jobs: work.length, clients: clientCount, projects: projects.length })}
+          </p>
+          <a
+            href="#home"
+            className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-zinc-200 hover:text-white hover:underline"
+          >
+            <ArrowUp className="h-4 w-4" aria-hidden /> {trip.again}
+          </a>
+        </motion.div>
+      )}
+    </div>
+  )
+}
+
+export function Contact() {
+  const [copied, copy] = useCopy()
+  const ref = useRef(null)
+  const reached = useReached(ref)
+
+  return (
+    <Section id="contact" line="end">
       <Reveal>
-        <Card className="relative overflow-hidden p-8 text-center sm:p-14">
+        <Card
+          className={`relative overflow-hidden p-8 text-center duration-700 sm:p-14 ${reached ? 'border-accent/60' : ''}`}
+        >
+          <span ref={ref} className="absolute top-0" />
           <div className="hero-glow pointer-events-none absolute inset-0 opacity-70" />
           <div className="relative">
             <SectionLabel icon={Send}>Contact</SectionLabel>
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">Let’s build something.</h2>
             <p className="mx-auto mt-4 max-w-lg text-zinc-400">
-              Open to backend and full-stack roles. The fastest way to reach me is email.
+              Open to backend and full-stack roles, remote or with relocation. Email is the fastest way to reach me.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <a
@@ -48,6 +96,7 @@ export function Contact() {
                 {copied ? 'Copied' : 'Copy email'}
               </button>
             </div>
+            <TripReport reached={reached} />
           </div>
         </Card>
       </Reveal>
@@ -78,6 +127,11 @@ export function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link to="/journey" className="text-zinc-400 hover:text-white">
+                Journey
+              </Link>
+            </li>
           </ul>
         </div>
         <div>

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { FileText } from 'lucide-react'
 import { navLinks, profile } from '../data/profile'
 import { useActiveSection } from '../hooks/useActiveSection'
+import { Link } from '../hooks/useRoute'
 
 const ids = navLinks.map((l) => l.id)
 
@@ -34,6 +35,13 @@ export default function Navbar() {
             <span className="relative">{link.label}</span>
           </a>
         ))}
+        {/* Phones have no room for this one; they get the link in Experience and the footer */}
+        <Link
+          to="/journey"
+          className="hidden rounded-full px-4 py-1.5 text-sm font-medium text-zinc-300 transition-colors hover:text-white md:block"
+        >
+          Journey
+        </Link>
         <a
           href={profile.resume}
           target="_blank"

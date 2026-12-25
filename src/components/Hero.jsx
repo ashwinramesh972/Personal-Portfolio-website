@@ -1,9 +1,14 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Mail, FileText, ArrowDown } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
+import { Mail, FileText, ArrowDown, ArrowLeft, Play } from 'lucide-react'
 import { SiGithub } from 'react-icons/si'
 import { FaLinkedin } from 'react-icons/fa'
+import { caseStudies } from '../data/caseStudies'
+import { engine } from '../data/engine'
 import { profile } from '../data/profile'
+import Engine from './engine/Engine'
+import RollingLine from './engine/RollingLine'
+import { useEngine } from './engine/useEngine'
 import { IconLink } from './ui'
 
 // Drawn as SVG: flag emojis don't render on Windows (they show as "IN").
@@ -50,85 +55,178 @@ function Avatar() {
   )
 }
 
+const swap = {
+  initial: { opacity: 0, y: 8 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -8 },
+  transition: { duration: 0.2 },
+}
+
+function ClientButtons({ phase, client, ask, reset }) {
+  return (
+    <div className="mt-7 short:mt-4">
+      <p id="engine-prompt" className="font-medium text-zinc-200">
+        {engine.prompt}
+      </p>
+      <div role="group" aria-labelledby="engine-prompt" className="mt-3 flex flex-wrap justify-center gap-2">
+        {caseStudies.map((study) => {
+          const chosen = phase !== 'idle' && client === study
+          return (
+            <button
+              key={study.id}
+              type="button"
+              aria-pressed={chosen}
+              onClick={() => (chosen && phase === 'answer' ? reset() : ask(study))}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition active:scale-[0.97] ${
+                chosen
+                  ? 'border-accent bg-accent text-black'
+                  : 'border-accent/40 bg-accent/10 text-accent hover:border-accent hover:bg-accent/20'
+              }`}
+            >
+              <Play className="h-3.5 w-3.5 fill-current" aria-hidden />
+              {study.name}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 export default function Hero() {
-  const [first, second] = profile.role.toUpperCase().split(' ')
+  const section = useRef(null)
+  const inView = useInView(section, { amount: 0.1 })
+  const { phase, stage, client, speed, ask, reset } = useEngine()
+  const answer = phase === 'answer' ? client.answer : null
+  const [first, second] = answer ? answer.lines : profile.role.toUpperCase().split(' ')
+
+  // Coming back up the page always shows the role again.
+  useEffect(() => {
+    if (!inView) reset()
+  }, [inView, reset])
 
   return (
-    <section id="home" className="relative flex min-h-svh items-center justify-center overflow-hidden px-5 pb-20 pt-28 sm:pt-32">
+    <section
+      ref={section}
+      id="home"
+      className="relative flex min-h-svh items-center justify-center overflow-hidden px-5 pb-20 pt-24 sm:pt-28 short:pb-14 short:pt-20"
+    >
       <div className="hero-glow pointer-events-none absolute inset-0" />
       <div className="grid-bg pointer-events-none absolute inset-0" />
 
       <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center text-center">
-        <motion.div {...rise(0.1)} className="flex items-center gap-3">
+        <motion.div {...rise(0.1)} className="relative z-10 flex items-center gap-3">
           <Avatar />
           <div className="text-left">
-            <p className="text-lg font-bold text-white">{profile.name}</p>
-            <p className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs text-zinc-300">
+            <p className="text-lg font-bold text-white">
+              {profile.name}
+              {/* Keeps the role on screen while the title shows an answer. */}
+              {answer && <span className="font-medium text-zinc-300">, {profile.role}</span>}
+            </p>
+            <p className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs text-zinc-300 max-[359px]:px-2 max-[359px]:text-[11px]">
               <IndiaFlag className="h-3 w-[18px] shrink-0" />
-              Based in {profile.location}
+              {profile.location} · {profile.availability}
             </p>
           </div>
         </motion.div>
 
-        <h1 className="mt-8 font-black leading-[0.88] tracking-tighter text-white">
-          <motion.span {...rise(0.25)} className="block text-[14.5vw] sm:text-8xl md:text-9xl">
-            {first}
-          </motion.span>
-          <motion.span
-            {...rise(0.4)}
-            className="block bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-[14.5vw] text-transparent sm:text-8xl md:text-9xl"
+        <div className="relative mt-8 w-full short:mt-5">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.5 }}
+            className="absolute left-1/2 top-1/2 w-[118%] -translate-x-1/2 -translate-y-1/2 sm:w-[104%] short:w-[64%]"
           >
-            {second}
-          </motion.span>
-        </h1>
+            <Engine speed={speed} phase={phase} stage={stage} />
+          </motion.div>
 
-        <motion.p {...rise(0.55)} className="mt-6 font-mono text-sm text-accent sm:text-base">
-          {profile.stack}
-        </motion.p>
-        <motion.p {...rise(0.65)} className="mt-4 max-w-xl text-base text-zinc-400 sm:text-lg">
-          {profile.tagline} {profile.intro.split('.')[0]}.
-        </motion.p>
+          <h1 className="sr-only">
+            {profile.name}, {profile.role}
+          </h1>
+          {/* While the engine works, the title turns to glass so the gears show through. */}
+          <div
+            aria-hidden="true"
+            className={`relative font-black leading-none tracking-tighter text-white transition-opacity duration-300 ${
+              phase === 'running' ? 'opacity-15' : ''
+            }`}
+          >
+            <motion.div {...rise(0.25)} className="text-[14.5vw] sm:text-8xl md:text-9xl short:text-7xl">
+              <RollingLine text={first} />
+            </motion.div>
+            <motion.div {...rise(0.4)} className="text-[14.5vw] sm:text-8xl md:text-9xl short:text-7xl">
+              <RollingLine
+                text={second}
+                letterClass="bg-gradient-to-b from-white to-zinc-400 bg-clip-text text-transparent"
+              />
+            </motion.div>
+          </div>
+        </div>
 
-        <motion.div {...rise(0.8)} className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <motion.div {...rise(0.55)} className="relative mt-5 h-6 w-full font-mono text-sm text-accent sm:text-base">
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.p key={phase === 'running' ? stage : phase} {...swap}>
+              {phase === 'running' ? engine.stages[stage] : answer ? client.name : profile.stack}
+            </motion.p>
+          </AnimatePresence>
+        </motion.div>
+
+        {/* Tall enough for the longest answer, so nothing below it moves. */}
+        <motion.div
+          {...rise(0.65)}
+          aria-live="polite"
+          className="relative mt-3 min-h-[8.25rem] w-full max-w-xl pb-4 text-base text-zinc-400 sm:pb-0 sm:min-h-[7.25rem] sm:text-lg"
+        >
+          {answer ? (
+            <motion.div key={client.id} initial={swap.initial} animate={swap.animate} transition={swap.transition}>
+              <p className="text-zinc-200">{answer.text}</p>
+              <p className="mt-1 flex justify-center gap-6 text-base font-semibold">
+                <a href={`#${client.id}`} className="inline-flex min-h-11 items-center gap-1.5 text-accent hover:underline">
+                  {engine.link} <ArrowDown className="h-4 w-4" aria-hidden />
+                </a>
+                <button type="button" onClick={reset} className="inline-flex min-h-11 items-center gap-1.5 text-zinc-300 hover:text-white">
+                  <ArrowLeft className="h-4 w-4" aria-hidden /> {engine.back}
+                </button>
+              </p>
+            </motion.div>
+          ) : (
+            <p>
+              {profile.tagline} {profile.intro}
+            </p>
+          )}
+        </motion.div>
+
+        <motion.div {...rise(0.8)} className="flex flex-wrap items-center justify-center gap-3">
           <a
             href={profile.resume}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-zinc-200"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-black transition hover:bg-zinc-200"
           >
             <FileText className="h-4 w-4" aria-hidden /> Resume
           </a>
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/50"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 text-sm font-semibold text-white transition hover:border-white/50"
           >
             <Mail className="h-4 w-4" aria-hidden /> Contact me
           </a>
+          <span className="flex gap-3">
+            <IconLink href={profile.github} label="GitHub">
+              <SiGithub className="h-4 w-4" />
+            </IconLink>
+            <IconLink href={profile.linkedin} label="LinkedIn">
+              <FaLinkedin className="h-4 w-4" />
+            </IconLink>
+          </span>
         </motion.div>
 
-        <motion.div {...rise(0.9)} className="mt-6 flex gap-3">
-          <IconLink href={profile.github} label="GitHub">
-            <SiGithub className="h-4 w-4" />
-          </IconLink>
-          <IconLink href={profile.linkedin} label="LinkedIn">
-            <FaLinkedin className="h-4 w-4" />
-          </IconLink>
-          <IconLink href={`mailto:${profile.email}`} label="Email">
-            <Mail className="h-4 w-4" />
-          </IconLink>
+        <motion.div {...rise(0.95)}>
+          <ClientButtons phase={phase} client={client} ask={ask} reset={reset} />
         </motion.div>
       </div>
 
-      <motion.a
-        href="#experience"
-        aria-label="Scroll to experience"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, y: [0, 8, 0] }}
-        transition={{ opacity: { delay: 1.2 }, y: { repeat: Infinity, duration: 2 } }}
-        className="absolute bottom-8 text-zinc-500 hover:text-white"
-      >
-        <ArrowDown className="h-5 w-5" />
-      </motion.a>
+      {/* The request line that runs down the page starts here. */}
+      <span data-line="start" className="absolute bottom-6 left-1/2" />
     </section>
   )
 }
