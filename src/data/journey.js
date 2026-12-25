@@ -19,8 +19,8 @@ export const stages = [
     id: 'training',
     short: 'CDS',
     when: '2021 – 2024',
-    title: 'Training to be an army officer',
-    text: 'Full-time preparation for the Combined Defence Services exam, with NCC B and C certificates. In 2024 I moved into software.',
+    title: 'My first ambition',
+    text: 'I wanted to be an Indian Army officer and spent three years preparing for the CDS exam. In 2024 I chose software, and brought that discipline with me.',
   },
   {
     id: 'quest',
