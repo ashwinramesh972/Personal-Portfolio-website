@@ -1,6 +1,6 @@
 import { Medal, FileBadge } from 'lucide-react'
 
-// Work and education timeline. Wording matches the verified resume (Dec 2026).
+// Work and education timeline. Facts and dates match the resume.
 export const work = [
   {
     org: 'EchoApps360',
@@ -9,10 +9,10 @@ export const work = [
     role: 'Software Developer · Remote',
     period: 'Jul 2025 – Present',
     points: [
-      'Top contributor to a subscription women’s-health platform (44% of the codebase, ~52k lines); built Stripe billing and the core health trackers end to end.',
-      'Built the reports backend for a multi-role study-abroad CRM and refactored a 4,000-line module into 13 per-report classes sharing one access-scoping layer.',
-      'Owned the leave-management module of an HR portal across backend and frontend.',
-      'Moved blocked OTP email to Microsoft Graph (OAuth 2.0), working with the client’s IT team on the Azure app registration.',
+      'Built Stripe billing and three health trackers for a subscription women’s-health platform, as its top contributor.',
+      'Built the reports backend for a study-abroad CRM used by 82 staff, with data access scoped for 8+ roles.',
+      'Owned leave management, backend and frontend, in an HR portal used by three organisations.',
+      'Got blocked login emails working again in production by moving them to Microsoft Graph (OAuth 2.0) with the client’s IT team.',
     ],
     stack: ['Python', 'Flask', 'SQLAlchemy', 'MySQL', 'Redis', 'React'],
   },
@@ -23,7 +23,7 @@ export const work = [
     role: 'Python Full Stack Developer Trainee · Kannur',
     period: 'Oct 2024 – Jul 2025',
     points: [
-      'Built REST APIs with Django REST Framework and MySQL for EvenzA and a Student Management System.',
+      'Built REST APIs with Django REST Framework and MySQL for an event platform and a student management system.',
       'Worked in a five-member team with Git, code reviews, sprints, stand-ups and pair programming.',
     ],
     stack: ['Python', 'Django', 'DRF', 'MySQL'],

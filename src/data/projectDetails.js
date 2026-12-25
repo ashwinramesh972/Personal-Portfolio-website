@@ -1,17 +1,18 @@
-// Case-study pages at /projects/<slug>. Only what's built: Evenza's text is from
-// its case-study brief (13 Dec 2026); FitOS's from the live test and code review.
+// Case-study pages at /projects/<slug>.
+// In `flow.steps`, `requests` says how each request moves through the architecture nodes (by id),
+// `waiting` marks one that is held up and `locked` puts a lock on a node.
 
 export const projectDetails = {
   evenza: {
     name: 'Evenza',
     status: 'In progress',
-    tagline: 'Event platform built as three Flask services',
+    tagline: 'Event platform built as separate Flask services',
     image: '/evenza-preview.webp',
     imageAlt: 'Evenza screens: browse events, event detail with ticket booking, admin approval queue',
     summary:
       'Evenza helps people in Kerala find, host and join local events: meetups, classes, concerts, treks. Hosts create events and an admin approves them, helped by automatic checks. Attendees join free or paid events, go on a waitlist when an event is full, get a QR ticket, check in at the door and review the event afterwards. It’s a rebuild of my earlier Django project as separate services.',
     stats: [
-      { value: '250', label: 'automated tests (pytest, Vitest)' },
+      { value: '240+', label: 'automated tests (pytest, Vitest)' },
       { value: '3', label: 'Flask services behind one gateway' },
       { value: '20', label: 'merged pull requests' },
       { value: '40-step', label: 'Playwright end-to-end run' },
@@ -28,30 +29,70 @@ export const projectDetails = {
     },
     architecture: {
       layers: [
-        [{ label: 'Browser', note: 'React + Vite + MUI, TanStack Query' }],
-        [{ label: 'nginx gateway', note: '/api/auth · /api/* · /api/payments' }],
+        [{ id: 'browser', label: 'Browser', note: 'React + Vite + MUI, TanStack Query' }],
+        [{ id: 'gateway', label: 'nginx gateway', note: '/api/auth · /api/* · /api/payments' }],
         [
-          { label: 'auth-service', note: 'register, login, RS256 JWT + JWKS, bans' },
-          { label: 'Evenza core', note: 'events, approvals, tickets, check-in, reviews' },
-          { label: 'payment-service', note: 'scaffold — Stripe next', muted: true },
+          { id: 'auth', label: 'auth-service', note: 'register, login, RS256 JWT + JWKS, bans' },
+          { id: 'core', label: 'Evenza core', note: 'events, approvals, tickets, check-in, reviews' },
+          { id: 'payments', label: 'payment-service', note: 'Stripe checkout, being built', muted: true },
         ],
         [
-          { label: 'Postgres', note: 'auth database' },
-          { label: 'Postgres', note: 'core database' },
-          { label: 'Redis → Celery', note: 'worker: emails · beat: holds, reminders' },
+          { id: 'auth-db', label: 'Postgres', note: 'auth database' },
+          { id: 'core-db', label: 'Postgres', note: 'core database' },
+          { id: 'worker', label: 'Redis → Celery', note: 'worker: emails · beat: holds, reminders' },
         ],
       ],
       caption:
         'Core verifies tokens with the auth service’s public key, fetched from JWKS and cached, so there’s no call to auth on every request. Everything runs with Docker Compose.',
     },
     flow: {
-      title: 'Request flow: joining a paid event',
+      title: 'Two people, one last seat',
+      run: 'Send both requests',
+      again: 'Run it again',
       steps: [
-        'The browser sends POST /api/events/:id/join with its access token; the gateway passes it to core.',
-        'Core verifies the JWT with the cached public key from the auth service’s JWKS endpoint.',
-        'Core locks the event row (SELECT … FOR UPDATE) and counts seats. If there’s room it creates a pending ticket that holds the seat for 10 minutes; if not, the person joins the waitlist.',
-        'On payment the ticket is confirmed and an in-app notification is written in the same transaction.',
-        'After the commit, the confirmation email is queued to Celery. If nobody pays, Celery beat releases the hold.',
+        {
+          text: 'Two people press Join on the last seat at the same moment. The gateway passes both requests to the core service.',
+          requests: [
+            { name: 'A', path: ['browser', 'gateway', 'core'] },
+            { name: 'B', path: ['browser', 'gateway', 'core'] },
+          ],
+        },
+        {
+          text: 'Core checks both access tokens itself, with the public key it cached from the auth service. No extra call is needed.',
+          requests: [
+            { name: 'A', path: ['core'], note: 'token OK' },
+            { name: 'B', path: ['core'], note: 'token OK' },
+          ],
+        },
+        {
+          text: 'Request A locks the event row in Postgres (SELECT … FOR UPDATE). Request B has to wait for that lock.',
+          locked: 'core-db',
+          requests: [
+            { name: 'A', path: ['core', 'core-db'] },
+            { name: 'B', path: ['core'], note: 'waiting', waiting: true },
+          ],
+        },
+        {
+          text: 'One seat is free, so A gets a ticket that is held for 10 minutes. Saving it releases the lock.',
+          requests: [
+            { name: 'A', path: ['core-db', 'core', 'gateway', 'browser'], note: 'seat held' },
+            { name: 'B', path: ['core'], note: 'waiting', waiting: true },
+          ],
+        },
+        {
+          text: 'Now B counts the seats, finds none left and joins the waitlist. The seat was never sold twice.',
+          requests: [
+            { name: 'A', path: ['browser'], note: 'seat held' },
+            { name: 'B', path: ['core', 'core-db', 'core', 'gateway', 'browser'], note: 'waitlist' },
+          ],
+        },
+        {
+          text: 'When A’s ticket is confirmed and saved, the email goes to a background worker. If A never pays, the hold is released.',
+          requests: [
+            { name: 'A', path: ['browser', 'gateway', 'core', 'worker'], note: 'email queued' },
+            { name: 'B', path: ['browser'], note: 'waitlist' },
+          ],
+        },
       ],
     },
     decisions: [
@@ -86,7 +127,6 @@ export const projectDetails = {
         text: 'A 40-step Playwright run with a host, an admin and three guests, on mobile and in dark mode, found a cancellation fee rounded two different ways, a comment thread that collapsed after a like, and cancelled tickets listed as upcoming. All fixed with tests.',
       },
     ],
-    next: ['Stripe checkout and refunds in the payment service', 'Realtime chat', 'Admin analytics', 'Hardening and deployment'],
     stack: ['Flask', 'SQLAlchemy', 'PostgreSQL', 'Redis', 'Celery', 'nginx', 'Docker Compose', 'React', 'MUI', 'pytest', 'Vitest', 'Playwright'],
     links: [
       { label: 'Evenza (core)', href: 'https://github.com/ashwinramesh972/Evenza' },
@@ -98,36 +138,63 @@ export const projectDetails = {
 
   fitos: {
     name: 'FitOS',
-    tagline: 'Fitness tracking PWA, live',
+    tagline: 'Fitness tracker, live and installable',
     image: '/fitos-preview.webp',
     imageAlt: 'FitOS screens: stats report card, dashboard with calorie balance, nutrition tracker',
     summary:
       'FitOS is a mobile-first fitness tracker built around my own 16-week cut plan. It shows today’s workout from the active plan and tracks food, water, cardio, sleep and a daily journal. The dashboard shows the day’s calorie equation (maintenance − food + cardio), and a stats hub covers workouts, nutrition, body, recovery and the journal.',
     stats: [
       { value: '9', label: 'Flask API modules' },
-      { value: '3', label: 'free hosts: Vercel, Render, Neon' },
+      { value: '32', label: 'automated API tests' },
       { value: '15 min', label: 'access tokens, silent refresh' },
       { value: 'PWA', label: 'installable on a phone' },
     ],
     architecture: {
       layers: [
-        [{ label: 'React PWA', note: 'Vite + Tailwind · hosted on Vercel' }],
-        [{ label: 'Flask API', note: 'Gunicorn on Render · 9 blueprints' }],
+        [{ id: 'app', label: 'React PWA', note: 'Vite + Tailwind · hosted on Vercel' }],
+        [{ id: 'api', label: 'Flask API', note: 'Gunicorn on Render · 9 blueprints' }],
         [
-          { label: 'PostgreSQL', note: 'Neon (serverless Postgres)' },
-          { label: 'Rotating logs', note: 'per-day request logs' },
+          { id: 'db', label: 'PostgreSQL', note: 'Neon (serverless Postgres)' },
+          { id: 'logs', label: 'Rotating logs', note: 'per-day request logs' },
         ],
       ],
       caption:
         'Each module (auth, workout, food, water, cardio, sleep, notes, plan, progress) is a blueprint with routes and a controller, sharing helpers for the BMR/TDEE, calorie and sleep maths.',
     },
     flow: {
-      title: 'How login stays smooth',
+      title: 'How sign-in stays smooth',
+      run: 'Let the token expire',
+      again: 'Run it again',
       steps: [
-        'Login returns a 15-minute access token and a 30-day refresh token.',
-        'Every request carries the access token; when it expires the API answers with error_type "token_expired".',
-        'The Axios client queues any other requests, refreshes the token once, then replays the queue, so the user never sees the expiry.',
-        'Any other 401 (missing or invalid token) logs the user out cleanly.',
+        {
+          text: 'Signing in returns an access token that lasts 15 minutes and a refresh token that lasts 30 days.',
+          requests: [{ name: 'A', path: ['app', 'api', 'db', 'api', 'app'], note: 'signed in' }],
+        },
+        {
+          text: 'The access token runs out. The next two requests both come back with “token_expired”.',
+          requests: [
+            { name: 'A', path: ['app', 'api', 'app'], note: 'expired', waiting: true },
+            { name: 'B', path: ['app', 'api', 'app'], note: 'expired', waiting: true },
+          ],
+        },
+        {
+          text: 'The app holds B back and refreshes the token once, instead of once per request.',
+          requests: [
+            { name: 'A', path: ['app', 'api', 'app'], note: 'new token' },
+            { name: 'B', path: ['app'], note: 'waiting', waiting: true },
+          ],
+        },
+        {
+          text: 'Then it sends both requests again with the new token. The person using the app never notices.',
+          requests: [
+            { name: 'A', path: ['app', 'api', 'db', 'api', 'app'], note: 'done' },
+            { name: 'B', path: ['app', 'api', 'db', 'api', 'app'], note: 'done' },
+          ],
+        },
+        {
+          text: 'A missing or invalid token is different: that signs the person out cleanly.',
+          requests: [{ name: 'A', path: ['app', 'api', 'app'], note: 'signed out', waiting: true }],
+        },
       ],
     },
     decisions: [
@@ -153,11 +220,10 @@ export const projectDetails = {
         text: 'A full run-through on the deployed app turned up a Save button hidden behind the bottom navigation, “today” following the server’s UTC clock (days rolled over at 05:30 IST), a nap that ended before it started saved as 23 hours, no upper limits on amounts and a crash on non-numeric input.',
       },
       {
-        title: 'The fix, in review (PR #5)',
-        text: 'The browser now sends its time zone and the API works out the user’s local date. The PR also adds validation and limits, a water undo, a production check for the token secret, a fix for the demo seeder and the project’s first 33 automated tests.',
+        title: 'How I fixed them',
+        text: 'The browser now sends its time zone, so “today” is the user’s own day. The API checks sleep times and rejects impossible amounts, water entries can be undone, and 32 tests cover all of it so these bugs can’t come back unnoticed.',
       },
     ],
-    next: ['Merge and deploy the fixes in PR #5', 'Revocable refresh tokens', 'Plans and goals for any user, not just mine'],
     stack: ['Flask', 'SQLAlchemy', 'Flask-JWT-Extended', 'PostgreSQL', 'Gunicorn', 'React', 'Vite', 'Tailwind', 'Axios', 'PWA'],
     links: [{ label: 'fitnessapp', href: 'https://github.com/ashwinramesh972/fitnessapp' }],
     live: 'https://fitnessapp-five-eta.vercel.app/',

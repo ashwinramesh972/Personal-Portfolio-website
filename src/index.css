@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../design-demos";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -7,6 +8,11 @@
   --color-accent: #5eead4;
   --color-accent-dim: #14b8a6;
 }
+
+/* Short laptop windows, where the whole hero would not fit */
+@custom-variant short (@media (min-width: 640px) and (max-height: 760px));
+/* A phone held sideways */
+@custom-variant sideways (@media (min-width: 480px) and (max-height: 480px));
 
 html {
   scroll-behavior: smooth;
@@ -38,4 +44,15 @@ body {
     linear-gradient(90deg, rgb(255 255 255 / 0.03) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

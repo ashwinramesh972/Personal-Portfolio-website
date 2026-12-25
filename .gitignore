@@ -2,3 +2,5 @@ node_modules
 dist
 .env
 _originals
+.claude/
+design-demos/

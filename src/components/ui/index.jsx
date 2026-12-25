@@ -15,10 +15,14 @@ export function Reveal({ children, delay = 0, className = '' }) {
   )
 }
 
-export function Section({ id, children, className = '' }) {
+// `line` puts the travelling request on one side of the section: 'left' or 'right'.
+export function Section({ id, children, className = '', wide = false, line }) {
   return (
-    <section id={id} className={`mx-auto w-full max-w-5xl px-5 py-14 sm:py-20 ${className}`}>
-      {children}
+    <section
+      id={id}
+      className={`mx-auto w-full px-5 py-14 sm:py-20 ${wide ? 'max-w-6xl' : 'max-w-5xl'} ${className}`}
+    >
+      <div data-line={line}>{children}</div>
     </section>
   )
 }
@@ -45,10 +49,20 @@ export function SectionHeading({ label, icon, title, action }) {
   )
 }
 
-export function Chip({ children, icon: Icon }) {
+// `state` is 'lit' or 'dim' while a filter is on.
+export function Chip({ children, icon: Icon, state, style }) {
+  const colours = {
+    lit: 'border-accent bg-accent text-black',
+    dim: 'border-white/5 text-zinc-500',
+  }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-zinc-300">
-      {Icon && <Icon className="h-3.5 w-3.5 text-zinc-400" aria-hidden />}
+    <span
+      style={style}
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors duration-300 ${
+        colours[state] ?? 'border-white/10 bg-white/[0.04] text-zinc-300'
+      }`}
+    >
+      {Icon && <Icon className="h-3.5 w-3.5 opacity-70" aria-hidden />}
       {children}
     </span>
   )
@@ -57,7 +71,7 @@ export function Chip({ children, icon: Icon }) {
 export function Card({ children, className = '' }) {
   return (
     <div
-      className={`rounded-2xl border border-white/10 bg-white/[0.025] backdrop-blur-sm transition-colors hover:border-white/20 ${className}`}
+      className={`rounded-2xl border border-white/10 bg-white/[0.025] transition-colors hover:border-white/20 ${className}`}
     >
       {children}
     </div>

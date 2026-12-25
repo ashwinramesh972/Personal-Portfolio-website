@@ -1,15 +1,16 @@
-// Personal details and links. Edit here — every section reads from this file.
+// Personal details and links. Every section reads from this file.
 export const profile = {
   name: 'Ashwin P',
   shortName: 'Ashwin',
   role: 'Software Developer',
   stack: 'Python · Flask · React',
   location: 'Kerala, India',
-  // Drop your photo at public/photo.jpg. Until then the hero shows your initials.
+  availability: 'open to relocation',
+  // The hero falls back to initials when the photo can't be loaded.
   photo: '/photo.jpg',
   tagline: 'Backend-focused, full-stack when needed.',
   intro:
-    'I build production web apps with Python, Flask, SQLAlchemy and MySQL, plus React on the frontend. Payments, role-based data access, reporting engines, approval workflows and data migrations, shipped for clients in healthcare, HR and education.',
+    'At EchoApps360 I build the billing, reporting and approval systems behind products in healthcare, HR and education.',
   email: 'ashwinramesh972@gmail.com',
   github: 'https://github.com/ashwinramesh972',
   linkedin: 'https://linkedin.com/in/ashwin-p-972000-ash',
